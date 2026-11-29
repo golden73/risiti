@@ -56,12 +56,26 @@ export function describeReason(reason: string): string {
   return reason;
 }
 
-/** Normalise loose phone input for display; returns null if clearly invalid shape. */
+/** Validate the loose phone shapes accepted by the API. */
 export function isValidPhoneShape(input: string): boolean {
   const cleaned = input.replace(/[\s\-()]/g, "");
   return (
-    /^0\d{9}$/.test(cleaned) ||
-    /^260\d{9}$/.test(cleaned) ||
-    /^\+260\d{9}$/.test(cleaned)
+    /^09\d{8}$/.test(cleaned) ||
+    /^2609\d{8}$/.test(cleaned) ||
+    /^\+2609\d{8}$/.test(cleaned)
   );
+}
+
+/** Extract a bare receipt ID from a bare value or a URL containing ?id=. */
+export function normalizeReceiptId(value: string): string {
+  const raw = value.trim();
+  if (!raw) return "";
+
+  const queryIndex = raw.indexOf("?");
+  if (queryIndex >= 0) {
+    const id = new URLSearchParams(raw.slice(queryIndex + 1)).get("id")?.trim();
+    if (id) return id;
+  }
+
+  return raw;
 }

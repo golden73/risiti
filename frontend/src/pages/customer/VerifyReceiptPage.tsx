@@ -1,10 +1,11 @@
 import { useSearchParams } from "react-router-dom";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { VerifyCard } from "@/components/customer/VerifyCard";
+import { normalizeReceiptId } from "@/lib/format";
 
 export default function VerifyReceiptPage() {
   const [params] = useSearchParams();
-  const id = params.get("id") ?? "";
+  const id = normalizeReceiptId(params.get("id") ?? "");
 
   return (
     <div className="space-y-6">

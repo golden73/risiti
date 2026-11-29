@@ -12,6 +12,7 @@ import {
 import { api, ApiError } from "@/lib/api";
 import type { VerifyResponse, VerifyStatus } from "@/types/api";
 import { DEMO_PHONE } from "@/lib/constants";
+import { normalizeReceiptId } from "@/lib/format";
 import { useDemoReceipts } from "@/hooks/useDemoReceipts";
 import { usePhone } from "@/context/PhoneContext";
 import { useToast } from "@/context/ToastContext";
@@ -43,7 +44,9 @@ export function VerifyCard({
   const { phone, hasPhone, setPhone } = usePhone();
   const toast = useToast();
   const demo = useDemoReceipts();
-  const [receiptId, setReceiptId] = useState(initialReceiptId);
+  const [receiptId, setReceiptId] = useState(
+    normalizeReceiptId(initialReceiptId),
+  );
   const [phoneDraft, setPhoneDraft] = useState(phone || DEMO_PHONE);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<VerifyResponse | null>(null);
@@ -52,12 +55,26 @@ export function VerifyCard({
 
   const runVerify = useCallback(
     async (rid: string, ph: string) => {
+      const normalizedId = normalizeReceiptId(rid);
+      if (!normalizedId) {
+        setError(
+          new ApiError(
+            "invalid_receipt_id",
+            "Enter a receipt ID or scan a QR code.",
+            400,
+          ),
+        );
+        return;
+      }
       setLoading(true);
       setError(null);
       setResult(null);
       try {
         if (ph && ph !== phone) setPhone(ph);
-        const res = await api.verifyReceipt({ receipt_id: rid, phone: ph });
+        const res = await api.verifyReceipt({
+          receipt_id: normalizedId,
+          phone: ph,
+        });
         setResult(res);
         if (res.status === "valid") {
           toast.success(res.message, `New balance: ${res.balance} points`);
@@ -89,11 +106,18 @@ export function VerifyCard({
   }, [autoVerify, initialReceiptId, hasPhone]);
 
   const onSubmit = () => {
-    if (!receiptId.trim()) {
-      setError(new ApiError("invalid_receipt_id", "Enter a receipt ID or scan a QR code.", 400));
+    const normalized = normalizeReceiptId(receiptId);
+    if (!normalized) {
+      setError(
+        new ApiError(
+          "invalid_receipt_id",
+          "Enter a receipt ID or scan a QR code.",
+          400,
+        ),
+      );
       return;
     }
-    void runVerify(receiptId.trim(), hasPhone ? phone : phoneDraft.trim());
+    void runVerify(normalized, hasPhone ? phone : phoneDraft.trim());
   };
 
   const meta = result ? STATUS_META[result.status] : null;
@@ -172,6 +196,11 @@ export function VerifyCard({
                 </button>
               ))}
             </div>
+            {demo.usingFallback && (
+              <p className="mt-2 text-[11px] text-accent-600">
+                Using bundled demo IDs because /demo/receipts is unavailable.
+              </p>
+            )}
           </div>
         </div>
       </Card>

@@ -16,6 +16,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { useDemoReceipts } from "@/hooks/useDemoReceipts";
+import { normalizeReceiptId } from "@/lib/format";
 
 // Minimal typings for the experimental BarcodeDetector API.
 interface DetectedBarcode {
@@ -65,8 +66,10 @@ export default function ScanQRPage() {
 
   const goVerify = useCallback(
     (rawValue: string) => {
+      const receiptId = normalizeReceiptId(rawValue);
+      if (!receiptId) return;
       stopCamera();
-      navigate(`/app/verify?id=${encodeURIComponent(rawValue)}`);
+      navigate(`/app/verify?id=${encodeURIComponent(receiptId)}`);
     },
     [navigate, stopCamera],
   );
@@ -242,6 +245,11 @@ export default function ScanQRPage() {
                 </Button>
               ))}
             </div>
+            {demo.usingFallback && (
+              <p className="mt-2 text-xs text-accent-600">
+                Showing bundled demo IDs because the backend could not be reached.
+              </p>
+            )}
           </Card>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { VerifyCard } from "@/components/customer/VerifyCard";
+import { normalizeReceiptId } from "@/lib/format";
 
 /**
  * Public landing for scanned QR codes. QR payloads look like
@@ -8,7 +9,7 @@ import { VerifyCard } from "@/components/customer/VerifyCard";
  */
 export default function VerifyLandingPage() {
   const [params] = useSearchParams();
-  const id = params.get("id") ?? "";
+  const id = normalizeReceiptId(params.get("id") ?? "");
 
   return (
     <PublicLayout>

@@ -18,5 +18,6 @@ export function useDemoReceipts() {
     already_used: source.already_used,
     below_minimum: source.below_minimum,
     all: [...source.valid, ...source.already_used, ...source.below_minimum],
+    usingFallback: !data,
   };
 }
