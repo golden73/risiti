@@ -17,9 +17,15 @@ import type {
   VerifyResponse,
 } from "@/types/api";
 
-const baseURL =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
-  "http://localhost:8000";
+const configuredBaseURL = (
+  import.meta.env.VITE_API_BASE_URL as string | undefined
+)?.trim();
+
+// Production uses the same-origin /api proxy defined in frontend/vercel.json.
+// Local development still talks directly to the backend.
+const baseURL = import.meta.env.PROD
+  ? "/api"
+  : configuredBaseURL ?? "http://localhost:8000";
 
 export const http = axios.create({
   baseURL,

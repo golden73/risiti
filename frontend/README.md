@@ -33,6 +33,16 @@ If the backend runs elsewhere, change `VITE_API_BASE_URL` and make sure the back
 CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
+## Production on Vercel
+
+Production builds call `/api` on the same Vercel domain. `vercel.json` proxies
+`/api/*` to the Render backend, so the browser does not need to contact Render
+directly and CORS is not involved. `VITE_API_BASE_URL` is only used for local
+development.
+
+To change the backend target, edit `destination` in `frontend/vercel.json` and
+redeploy.
+
 ## Backend
 
 Start the backend from the repository root:
