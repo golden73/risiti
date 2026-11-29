@@ -12,26 +12,22 @@ receipt. Merchants and ZRA get read-only summaries.
 
 ## Setup
 
-Requires Python 3.11+ and a Supabase project.
-
-1. In Supabase, open **Project Settings → Database → Connection string → URI**. Use the
-   **session/direct** connection (port 5432). Free-tier projects may be IPv6-only; if your
-   network cannot reach it, use the transaction pooler (port 6543) — `db.py` already disables
-   server-side prepared statements and uses `NullPool` for that port. Free-tier projects also
-   pause when idle, so the first request after a pause may be slow.
-2. Install and run:
+Requires Python 3.14. The backend uses a local SQLite database for this demo.
 
 ```bash
 cd backend
-python -m venv .venv
+mkdir -p data
+python3.14 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # then edit DATABASE_URL with your real credentials
-uvicorn app.main:app --reload      # http://localhost:8000
+cp .env.example .env
+# In .env set DATABASE_URL=sqlite:///./data/risiti.db
+# and CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Tables are created automatically on first start (`SQLModel.metadata.create_all`) and demo data
-is seeded if the `vendors` table is empty. No local SQLite file is used in normal operation.
+Tables are created automatically on first start (`SQLModel.metadata.create_all`) in
+`backend/data/risiti.db`, and demo data is seeded if the `vendors` table is empty.
 For a production system you would replace `create_all` with Alembic migrations; that is out of
 scope for this prototype.
 
@@ -39,7 +35,7 @@ scope for this prototype.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `DATABASE_URL` | Supabase placeholder (must be set) | SQLAlchemy/psycopg connection URI with `sslmode=require` |
+| `DATABASE_URL` | `sqlite:///./data/risiti.db` | Local SQLite database file for the demo |
 | `POINTS_PER_RECEIPT` | `10` | Points awarded per valid receipt |
 | `MIN_RECEIPT_AMOUNT` | `20` | Minimum receipt amount in ZMW |
 | `DAILY_POINTS_CAP` | `50` | Max points earned per phone per Lusaka day |
@@ -47,7 +43,7 @@ scope for this prototype.
 | `ADMIN_TOKEN` | `dev-admin-token` | Value required in `X-Admin-Token` |
 | `CORS_ORIGINS` | `*` | Comma-separated allowed origins (open for development) |
 
-Never commit `.env`; it contains the database password.
+Never commit `.env`; keep local configuration out of git.
 
 ## Contract
 
@@ -134,8 +130,8 @@ TPINs are fixed, so printed QR codes and frontend fixtures stay valid after a re
 pytest -q
 ```
 
-Tests use an in-memory SQLite database via a dependency override and never connect to
-Supabase. Models are deliberately DB-agnostic (no Postgres-only types or DB-side `now()`).
+Tests use an in-memory SQLite database via a dependency override and never touch the local
+demo database file. Models are deliberately DB-agnostic (no Postgres-only types or DB-side `now()`).
 
 ## Assumptions
 
@@ -143,7 +139,7 @@ Supabase. Models are deliberately DB-agnostic (no Postgres-only types or DB-side
   date; redeeming does not reduce it. Partial points are not awarded when the cap is near.
 - `scans.receipt_id` is a plain string, not a foreign key, so not-found attempts can be logged.
 - Single uvicorn worker; concurrent duplicate verifies are prevented by a conditional update.
-- No Alembic, no Supabase Auth/Storage/Realtime and no `supabase-py` client in this prototype.
+- No Alembic, no cloud database service, and no external database client in this prototype.
 - Phone normalisation requires a Zambian mobile subscriber number starting with `9`
   (`09xxxxxxxx` locally); other 10-digit `0...` numbers are rejected as `invalid_phone`.
 - `seed.py` at the backend root is a thin shim; the implementation lives in `app/seed.py`
