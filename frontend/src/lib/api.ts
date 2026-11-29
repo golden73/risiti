@@ -23,7 +23,7 @@ const baseURL =
 
 export const http = axios.create({
   baseURL,
-  timeout: 15000,
+  timeout: 60000,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -60,7 +60,7 @@ function toApiError(error: unknown): ApiError {
     if (!axiosError.response) {
       return new ApiError(
         "network",
-        "Cannot reach the server. Make sure the backend is running on port 8000.",
+        "Cannot reach the backend. It may be waking up; please try again shortly.",
         null,
       );
     }

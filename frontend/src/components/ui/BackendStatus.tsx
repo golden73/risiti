@@ -37,7 +37,7 @@ export function BackendStatus() {
       className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-medium shadow-soft"
       title={
         status === "offline"
-          ? "Cannot reach the API on port 8000. Start the backend to enable live data."
+          ? "Cannot reach the API. The backend may be waking up; please try again shortly."
           : "Connected to the FastAPI backend."
       }
     >

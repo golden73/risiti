@@ -167,7 +167,7 @@ export function VerifyCard({
           {error && (
             <Alert variant="error" title={error.message}>
               {error.code === "network"
-                ? "Start the backend with `uvicorn app.main:app` on port 8000."
+                ? "The backend may be waking up. Please try again shortly."
                 : null}
             </Alert>
           )}
