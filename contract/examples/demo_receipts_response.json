@@ -1,1 +1,1 @@
-{"valid": ["RCP-DEMO-OK"], "already_used": ["RCP-DEMO-USED"], "below_minimum": ["RCP-DEMO-LOW"]}
+{"valid": ["RCP-DEMO-OK", "RCP-DEMO-OK-2"], "already_used": ["RCP-DEMO-USED"], "below_minimum": ["RCP-DEMO-LOW"]}

@@ -6,7 +6,7 @@ from ..db import create_db_and_tables, drop_db_and_tables, engine
 from ..errors import AppError
 from ..models import Receipt, Report, Vendor
 from ..schemas import DemoReceipts, HealthResponse, ResetResponse
-from ..seed import DEMO_LOW, DEMO_OK, DEMO_USED, seed
+from ..seed import DEMO_LOW, DEMO_OK, DEMO_OK_2, DEMO_USED, seed
 
 router = APIRouter()
 
@@ -19,7 +19,9 @@ def health() -> HealthResponse:
 @router.get("/demo/receipts", response_model=DemoReceipts)
 def demo_receipts() -> DemoReceipts:
     return DemoReceipts(
-        valid=[DEMO_OK], already_used=[DEMO_USED], below_minimum=[DEMO_LOW]
+        valid=[DEMO_OK, DEMO_OK_2],
+        already_used=[DEMO_USED],
+        below_minimum=[DEMO_LOW],
     )
 
 

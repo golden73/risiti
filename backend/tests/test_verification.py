@@ -4,7 +4,7 @@ from sqlmodel import Session, select
 from app.config import settings
 from app.db import engine
 from app.models import Receipt, RewardLedger, Scan
-from app.seed import DEMO_LOW, DEMO_OK, DEMO_USED
+from app.seed import DEMO_LOW, DEMO_OK, DEMO_OK_2, DEMO_USED
 from app.utils import utcnow
 
 
@@ -33,6 +33,18 @@ def test_valid_verify(client):
     assert body["balance"] == 10
     assert body["message"] == "Receipt verified! +10 points earned."
     assert body["simulated"] is True
+    assert body["amount_band"] == "K50-K100"
+
+
+def test_second_valid_demo_receipt(client):
+    response = client.post(
+        "/receipts/verify", json={"receipt_id": DEMO_OK_2, "phone": "0977000001"}
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "valid"
+    assert body["points_awarded"] == 10
+    assert body["balance"] == 10
     assert body["amount_band"] == "K50-K100"
 
 

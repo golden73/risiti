@@ -1,7 +1,7 @@
 def test_health_and_demo_receipts(client):
     assert client.get("/health").json() == {"status": "ok"}
     assert client.get("/demo/receipts").json() == {
-        "valid": ["RCP-DEMO-OK"],
+        "valid": ["RCP-DEMO-OK", "RCP-DEMO-OK-2"],
         "already_used": ["RCP-DEMO-USED"],
         "below_minimum": ["RCP-DEMO-LOW"],
     }
@@ -19,7 +19,7 @@ def test_admin_reset(client):
     assert good.json() == {
         "status": "ok",
         "vendors": 10,
-        "receipts": 70,
+        "receipts": 71,
         "reports": 15,
     }
 

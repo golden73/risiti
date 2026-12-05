@@ -185,7 +185,7 @@ export default function LandingPage() {
         <div className="container-page grid grid-cols-2 gap-6 py-8 sm:grid-cols-4">
           {[
             { value: "10+", label: "Demo vendors" },
-            { value: "70", label: "Demo receipts" },
+            { value: "71", label: "Demo receipts" },
             { value: "12", label: "Areas covered" },
             { value: "100%", label: "Simulated & safe" },
           ].map((stat, i) => (

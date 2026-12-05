@@ -23,6 +23,7 @@ CITIES: list[tuple[str, float, float]] = [
 ]
 
 DEMO_OK = "RCP-DEMO-OK"
+DEMO_OK_2 = "RCP-DEMO-OK-2"
 DEMO_USED = "RCP-DEMO-USED"
 DEMO_LOW = "RCP-DEMO-LOW"
 
@@ -60,6 +61,13 @@ def seed(session: Session) -> None:
             receipt_id=DEMO_OK,
             vendor_tpin=vendors[0].tpin,
             amount=50.0,
+            issued_at=now - timedelta(days=1),
+            status="issued",
+        ),
+        Receipt(
+            receipt_id=DEMO_OK_2,
+            vendor_tpin=vendors[0].tpin,
+            amount=75.0,
             issued_at=now - timedelta(days=1),
             status="issued",
         ),

@@ -91,6 +91,7 @@ If the backend runs elsewhere, change this value and update `CORS_ORIGINS` on th
 |---|---|
 | Phone | `0977000001` |
 | Valid receipt | `RCP-DEMO-OK` |
+| Second valid receipt | `RCP-DEMO-OK-2` |
 | Already-used receipt | `RCP-DEMO-USED` |
 | Below-minimum receipt | `RCP-DEMO-LOW` |
 | Merchant TPIN | `SYN-TPIN-001` |
@@ -98,12 +99,13 @@ If the backend runs elsewhere, change this value and update `CORS_ORIGINS` on th
 Try:
 
 1. Verify `RCP-DEMO-OK`.
-2. Check rewards balance: 10 pts.
-3. Browse marketplace and redeem a simulated reward.
-4. Submit a no-receipt report.
-5. Open `/merchant` for sales summary.
-6. Open `/zra` for hotspot charts.
-7. Open `/app/ussd` and try `1` → `RCP-DEMO-OK`.
+2. Verify `RCP-DEMO-OK-2` for a second receipt (optional).
+3. Check rewards balance: 20 pts after both.
+4. Browse marketplace and redeem a simulated reward.
+5. Submit a no-receipt report.
+6. Open `/merchant` for sales summary.
+7. Open `/zra` for hotspot charts.
+8. Open `/app/ussd` and try `1` → `RCP-DEMO-OK`.
 
 QR codes in `demo/qr/` encode:
 

@@ -63,8 +63,8 @@ curl http://localhost:8000/demo/receipts
 ## Demo flow
 
 1. Set phone to `0977000001`.
-2. Verify `RCP-DEMO-OK`.
-3. Check rewards balance: 10 pts.
+2. Verify `RCP-DEMO-OK` (or `RCP-DEMO-OK-2`).
+3. Check rewards balance: 10 pts per receipt (20 after both).
 4. Browse marketplace and try redeeming.
 5. Open `/merchant` for `SYN-TPIN-001`.
 6. Open `/zra` for hotspot charts.

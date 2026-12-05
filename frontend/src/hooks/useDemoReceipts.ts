@@ -4,7 +4,7 @@ import type { DemoReceipts } from "@/types/api";
 
 // Deterministic fallbacks (match backend seed) if /demo/receipts is unreachable.
 const FALLBACK: DemoReceipts = {
-  valid: ["RCP-DEMO-OK"],
+  valid: ["RCP-DEMO-OK", "RCP-DEMO-OK-2"],
   already_used: ["RCP-DEMO-USED"],
   below_minimum: ["RCP-DEMO-LOW"],
 };

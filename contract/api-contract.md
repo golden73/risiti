@@ -93,8 +93,8 @@ Bad input re-prompts the current step with `end: false`. Responses stay under ~1
 `{"status":"ok"}`
 
 ### GET /demo/receipts
-`{"valid":["RCP-DEMO-OK"],"already_used":["RCP-DEMO-USED"],"below_minimum":["RCP-DEMO-LOW"]}`
+`{"valid":["RCP-DEMO-OK","RCP-DEMO-OK-2"],"already_used":["RCP-DEMO-USED"],"below_minimum":["RCP-DEMO-LOW"]}`
 
 ### POST /admin/reset-demo
 Header `X-Admin-Token: dev-admin-token`. Response:
-`{"status":"ok","vendors":10,"receipts":70,"reports":15}`
+`{"status":"ok","vendors":10,"receipts":71,"reports":15}`

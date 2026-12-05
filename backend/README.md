@@ -121,7 +121,7 @@ plus `../demo/qr/receipt_ids.txt` containing the bare IDs for manual entry demos
 ## Resetting demo data
 
 `POST /admin/reset-demo` with the `X-Admin-Token` header drops and recreates **only this
-project's SQLModel tables** and reseeds 10 vendors, 70 receipts and 15 reports. Receipt IDs and
+project's SQLModel tables** and reseeds 10 vendors, 71 receipts and 15 reports. Receipt IDs and
 TPINs are fixed, so printed QR codes and frontend fixtures stay valid after a reset.
 
 ## Tests
