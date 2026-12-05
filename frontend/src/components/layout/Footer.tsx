@@ -58,7 +58,7 @@ export function Footer() {
       </div>
       <div className="border-t border-ink-100">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-sm text-ink-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Risiti Loop. Hackathon prototype.</p>
+          <p>© {new Date().getFullYear()} Risiti Loop. Prototype.</p>
           <p>All ZRA &amp; Zamtel integrations are simulated.</p>
         </div>
       </div>

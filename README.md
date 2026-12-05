@@ -1,6 +1,6 @@
 # Risiti Loop
 
-Hackathon prototype that rewards customers for verifying simulated ZRA Smart Invoice receipts.
+Prototype that rewards customers for verifying simulated ZRA Smart Invoice receipts.
 
 All ZRA, Zamtel, and USSD integrations are **simulated**. No real money, tax filing, or telecom services are connected.
 

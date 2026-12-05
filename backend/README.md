@@ -1,6 +1,6 @@
 # Risiti Loop — Backend
 
-FastAPI backend for a hackathon prototype. Customers verify simulated ZRA Smart Invoice
+FastAPI backend for a prototype. Customers verify simulated ZRA Smart Invoice
 receipts, earn points, redeem simulated Zamtel airtime/data, and report vendors who gave no
 receipt. Merchants and ZRA get read-only summaries.
 
